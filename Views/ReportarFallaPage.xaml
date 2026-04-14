@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosMAUI.Views.ReportarFallaPage"
+             Title="Reportar Falla">
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+
+        <Label Text="Selecciona un vehículo" FontAttributes="Bold" />
+
+        <Picker x:Name="pckVehiculos" 
+                Title="Toca aquí para elegir..."
+                ItemDisplayBinding="{Binding Modelo}" 
+                BackgroundColor="#222"
+                TextColor="White" />
+
+        <Label Text="Descripción del problema" FontAttributes="Bold" Margin="0,10,0,0"/>
+        <Editor x:Name="txtDescripcion" 
+                Placeholder="Describe el problema aquí..." 
+                HeightRequest="150" />
+
+        <Button Text="ENVIAR REPORTE" 
+                Clicked="OnEnviarReporteClicked" 
+                BackgroundColor="#5E35B1" 
+                TextColor="White" 
+                Margin="0,20"/>
+
+    </VerticalStackLayout>
+</ContentPage>

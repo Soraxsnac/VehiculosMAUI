@@ -1,0 +1,26 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosMAUI.Views.VehiculosListPage"
+             Title="Mis Vehículos">
+
+    <Grid RowDefinitions="*, Auto" Padding="20">
+        <CollectionView x:Name="cvVehiculos">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="#E0E0E0" Margin="0,5" Padding="15" CornerRadius="10">
+                        <HorizontalStackLayout Spacing="15">
+                            <BoxView Color="Green" WidthRequest="4" VerticalOptions="Fill" />
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Modelo}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Placas, StringFormat='Placas: {0}'}" TextColor="Gray" />
+                                <Label Text="{Binding Year, StringFormat='Año: {0}'}" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="+ AGREGAR VEHÍCULO" Clicked="OnNuevoClicked" Margin="0,10,0,0" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosMAUI.MainPage"
+             Title="Control de Vehículos UG"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <Label Text="Gestión de Inventario"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2B3C51" />
+
+            <Button x:Name="BtnCargar"
+                    Text="🔄 Cargar Datos de API"
+                    Clicked="OnCargarClicked"
+                    BackgroundColor="#0078D4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="10"/>
+
+            <CollectionView x:Name="ListaVehiculos">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay datos cargados. Presiona el botón."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Margin="0,20"
+                           TextColor="Gray" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#D1D1D1" 
+                               Margin="0,8" 
+                               Padding="15" 
+                               CornerRadius="12"
+                               HasShadow="True"
+                               BackgroundColor="White">
+
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Modelo}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#0078D4"/>
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Placas:" FontAttributes="Bold" TextColor="Gray" />
+                                    <Label Text="{Binding Placas}" TextColor="Black" />
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Año:" FontAttributes="Bold" TextColor="Gray" />
+                                    <Label Text="{Binding Year}" TextColor="Black" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

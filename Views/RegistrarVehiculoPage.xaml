@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosMAUI.Views.RegistrarVehiculoPage"
+             Title="Alta de Unidad">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15">
+
+            <Label Text="Marca del Vehículo" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <Picker Grid.Column="0" 
+                        x:Name="pckMarca" 
+                        Title="Selecciona una marca..."
+                        ItemDisplayBinding="{Binding Marca}" />
+
+                <Button Grid.Column="1" 
+                        Text="+ Nueva" 
+                        Clicked="OnAgregarMarcaClicked" 
+                        BackgroundColor="#1976D2" 
+                        TextColor="White" />
+            </Grid>
+
+            <Label Text="Modelo" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <Entry x:Name="txtModelo" Placeholder="Ej: Tsuru, Aveo" />
+
+            <Label Text="Placas" FontAttributes="Bold" />
+            <Entry x:Name="txtPlaca" Placeholder="Ej: GTO-101" />
+
+            <Label Text="Año" FontAttributes="Bold" />
+            <Entry x:Name="txtAnio" Placeholder="2024" Keyboard="Numeric" />
+
+            <Button Text="GUARDAR REGISTRO" 
+                    Clicked="OnGuardarClicked" 
+                    BackgroundColor="#2E7D32" 
+                    TextColor="White" 
+                    Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
